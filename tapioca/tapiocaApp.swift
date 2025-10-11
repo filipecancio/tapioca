@@ -11,7 +11,30 @@ import SwiftUI
 struct tapiocaApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TapiocaTabView()
         }
     }
+}
+
+struct TapiocaTabView: View {
+    var body: some View {
+        TabView {
+            ContentView()
+                .tabItem {
+                    Image(systemName: "person.fill")
+                }
+            HomeScreen()
+                .tabItem {
+                    Image(systemName: "figure.cooldown")
+                }
+            MealScreen()
+                .tabItem{
+                    Image(systemName: "fork.knife")
+                }
+        }
+    }
+}
+
+#Preview{
+    TapiocaTabView()
 }
